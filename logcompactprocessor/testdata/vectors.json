@@ -1,0 +1,42 @@
+[
+  {
+    "name": "simple",
+    "body": "user alice logged in from 10.0.0.1",
+    "template": "user | logged in from |",
+    "id": "3tPgLeYDcQV",
+    "dictionary": "@lc1d|3tPgLeYDcQV|user | logged in from |",
+    "encoded": "@lc1|3tPgLeYDcQV|alice|10.0.0.1"
+  },
+  {
+    "name": "spaces_tabs",
+    "body": "  GET\t/index  took \u003c*\u003e 12 ms ",
+    "template": "  GET\t/index  took | | ms ",
+    "id": "9BYYf74g7Ro",
+    "dictionary": "@lc1d|9BYYf74g7Ro|  GET\t/index  took | | ms ",
+    "encoded": "@lc1|9BYYf74g7Ro|\u003c*\u003e|12"
+  },
+  {
+    "name": "escapes",
+    "body": "path C:\\a|b\nnext\r end",
+    "template": "path | end",
+    "id": "5CP0drGj2Bp",
+    "dictionary": "@lc1d|5CP0drGj2Bp|path | end",
+    "encoded": "@lc1|5CP0drGj2Bp|C:\\\\a\\|b\\nnext\\r"
+  },
+  {
+    "name": "marker_like",
+    "body": "@lc1|zz says @lc1d|y",
+    "template": "@lc1\\|zz says |",
+    "id": "O3O07Q0Bng",
+    "dictionary": "@lc1d|O3O07Q0Bng|@lc1\\|zz says |",
+    "encoded": "@lc1|O3O07Q0Bng|@lc1d\\|y"
+  },
+  {
+    "name": "utf8",
+    "body": "connexion refusée pour 😀 depuis 10.1.1.1",
+    "template": "connexion refusée pour | depuis |",
+    "id": "2BGobaccNHC",
+    "dictionary": "@lc1d|2BGobaccNHC|connexion refusée pour | depuis |",
+    "encoded": "@lc1|2BGobaccNHC|😀|10.1.1.1"
+  }
+]

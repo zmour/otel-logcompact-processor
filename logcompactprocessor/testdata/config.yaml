@@ -1,0 +1,7 @@
+# All settings of the logcompact processor.
+# Records of a template are encoded once the template was seen this many times.
+min_occurrences: 5
+# A template in use is sent again in a dictionary record at this interval.
+dictionary_interval: 10m
+# Templates kept in memory (LRU).
+max_templates: 500

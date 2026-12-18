@@ -1,0 +1,55 @@
+type: logcompact
+display_name: Log Compact Processor
+description: The Log Compact Processor losslessly encodes log bodies against the template written by the drain processor, and emits dictionary records so that a backend can restore the original bodies byte for byte.
+
+status:
+  class: processor
+  stability:
+    development: [logs]
+  codeowners:
+    active: [zmour]
+
+tests:
+  config:
+
+attributes:
+  reason:
+    description: Why the record was sent unencoded.
+    type: string
+    enum: [not_text, no_template, template_mismatch, id_collision, below_min_occurrences, no_gain, roundtrip_mismatch, marker_escaped]
+
+telemetry:
+  metrics:
+    processor_logcompact_bytes_in:
+      enabled: true
+      description: Body bytes received.
+      unit: By
+      sum:
+        value_type: int
+        monotonic: true
+      stability: development
+    processor_logcompact_bytes_out:
+      enabled: true
+      description: Body bytes sent, dictionary records included.
+      unit: By
+      sum:
+        value_type: int
+        monotonic: true
+      stability: development
+    processor_logcompact_records_encoded:
+      enabled: true
+      description: Number of log records whose body was encoded.
+      unit: "{record}"
+      sum:
+        value_type: int
+        monotonic: true
+      stability: development
+    processor_logcompact_records_raw:
+      enabled: true
+      description: Number of log records sent with their original body, by reason.
+      unit: "{record}"
+      attributes: [reason]
+      sum:
+        value_type: int
+        monotonic: true
+      stability: development
