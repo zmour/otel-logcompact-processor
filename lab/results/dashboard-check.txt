@@ -1,5 +1,7 @@
-panel 1: 1 rows, errors=[], first=[{'gain_pct': '24.5'}]
-panel 2: 1 rows, errors=[], first=[{'rate_pct': '79.9'}]
-panel 3: 1 rows, errors=[], first=[{'count': '0'}]
-panel 4: 5 rows, errors=[], first=[{'sourcetype': 'logcompact:lab:app', 'decoded': '19961', 'not_encoded': '39'}, {'sourcetype': 'logcompact:lab:highcard', 'decoded': '0', 'not_encoded': '20000'}]
-panel 5: 0 rows, errors=[], first=[]
+Final e2e run (lab/results/e2e.log), dashboard queries with idx=compact:
+macro declined: raw=1998 compact_plain_search=6 compact_with_macro=1998 -> OK
+panel 1: 1 rows [{'gain_pct': '28.6'}]
+panel 2: 1 rows [{'rate_pct': '79.9'}]
+panel 3: 1 rows [{'count': '0'}]
+panel 4: 5 rows [{'sourcetype': 'logcompact:lab:app', 'decoded': '19961', 'not_encoded': '39'}, {'sourcetype': 'logcompact:lab:highcard', 'decoded': '0', 'not_encoded': '20000'}, {'sourcetype': 'logcompact:lab:json', 'decoded': '19968', 'not_encoded': '32'}, {'sourcetype': 'logcompact:lab:syslog', 'decoded': '19953', 'not_encoded': '47'}, {'sourcetype': 'logcompact:lab:wineventlog', 'decoded': '19976', 'not_encoded': '24'}]
+panel 5: 0 rows []
