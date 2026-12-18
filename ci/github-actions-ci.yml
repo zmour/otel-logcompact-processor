@@ -1,0 +1,30 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.26.12"
+          cache-dependency-path: logcompactprocessor/go.sum
+      - name: go vet, go test -race, vendor-neutrality check
+        run: make test
+      - name: Round-trip fuzzing (short; the 10-minute run is `make fuzz`)
+        run: make fuzz FUZZTIME=60s
+      - name: Go benchmarks
+        run: cd logcompactprocessor && go test -run '^$' -bench . -benchmem -count 1 .
+  collector:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the lab collector with OCB
+        run: docker build -f lab/collector/Dockerfile -t logcompact-lab-collector:ci .
+      - name: Validate the lab collector configuration
+        run: docker run --rm -e HEC_TOKEN=00000000-0000-0000-0000-000000000000 -v "$PWD/lab/collector/config.yaml:/etc/otelcol/config.yaml:ro" logcompact-lab-collector:ci validate --config /etc/otelcol/config.yaml

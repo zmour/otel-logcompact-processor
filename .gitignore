@@ -5,3 +5,5 @@ bin/
 /lab/results/*.tmp
 testdata/fuzz/*/corpus-tmp/
 /lab/results/collector-build.log
+/lab/build/
+/lab/results/up.log

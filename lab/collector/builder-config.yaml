@@ -1,0 +1,30 @@
+# OpenTelemetry Collector Builder manifest. Every component comes from the
+# same Collector release (v0.167.0); logcompact is built from this repository.
+dist:
+  name: otelcol-logcompact
+  description: Lab collector for the logcompact processor
+  output_path: /build/out
+  version: 0.167.0
+
+receivers:
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/filelogreceiver v0.167.0
+
+processors:
+  - gomod: go.opentelemetry.io/collector/processor/batchprocessor v0.167.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/processor/drainprocessor v0.167.0
+  - gomod: github.com/zmour/otel-logcompact-processor/logcompactprocessor v0.0.0
+    path: /src/logcompactprocessor
+
+exporters:
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/exporter/splunkhecexporter v0.167.0
+
+connectors:
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/connector/routingconnector v0.167.0
+
+extensions:
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/extension/storage v0.167.0
+    import: github.com/open-telemetry/opentelemetry-collector-contrib/extension/storage/filestorage
+
+providers:
+  - gomod: go.opentelemetry.io/collector/confmap/provider/envprovider v1.73.0
+  - gomod: go.opentelemetry.io/collector/confmap/provider/fileprovider v1.73.0

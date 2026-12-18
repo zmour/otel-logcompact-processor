@@ -1,0 +1,82 @@
+time="2026-12-18T17:17:22+01:00" level=warning msg="jobs of project \"logcompact-lab\" not removed: the engine's jobs extension is enabled but not ready: Le canal de communication est sur le point d’être fermé."
+ Container logcompact-lab-collector-1 Stopping 
+ Container logcompact-lab-collector-1 Stopped 
+ Container logcompact-lab-collector-1 Removing 
+ Container logcompact-lab-collector-1 Removed 
+ Container logcompact-lab-splunk-1 Stopping 
+ Container logcompact-lab-splunk-1 Stopped 
+ Container logcompact-lab-splunk-1 Removing 
+ Container logcompact-lab-splunk-1 Removed 
+ Volume logcompact-lab_logdata Removing 
+ Volume logcompact-lab_otelcol-storage Removing 
+ Volume logcompact-lab_splunk-var Removing 
+ Network logcompact-lab_default Removing 
+ Volume logcompact-lab_logdata Removed 
+ Volume logcompact-lab_otelcol-storage Removed 
+ Volume logcompact-lab_splunk-var Removed 
+ Network logcompact-lab_default Removed 
+ Network logcompact-lab_default Creating 
+ Volume logcompact-lab_splunk-var Creating 
+ Volume logcompact-lab_splunk-var Created 
+ Network logcompact-lab_default Created 
+ Container logcompact-lab-splunk-1 Creating 
+ Container logcompact-lab-splunk-1 Created 
+ Container logcompact-lab-splunk-1 Starting 
+ Container logcompact-lab-splunk-1 Started 
+waiting for Splunk to be healthy...
+Splunk is up with indexes raw, compact, logcompact_dict: https://127.0.0.1:8089 (admin password in lab/.env)
+ Volume logcompact-lab_logdata Creating 
+ Volume logcompact-lab_logdata Created 
+ Container logcompact-lab-loggen-run-d09dbb00efe1 Creating 
+ Container logcompact-lab-loggen-run-d09dbb00efe1 Created 
+app: wrote events 0..9999
+syslog: wrote events 0..9999
+wineventlog: wrote events 0..9999
+json: wrote events 0..9999
+highcard: wrote events 0..9999
+ Container logcompact-lab-splunk-1 Running 
+ Volume logcompact-lab_otelcol-storage Creating 
+ Volume logcompact-lab_otelcol-storage Created 
+ Container logcompact-lab-collector-1 Creating 
+ Container logcompact-lab-collector-1 Created 
+ Container logcompact-lab-splunk-1 Waiting 
+ Container logcompact-lab-splunk-1 Healthy 
+ Container logcompact-lab-collector-1 Starting 
+ Container logcompact-lab-collector-1 Started 
+raw=0 compact=1211 expected=50000
+raw=50000 compact=50000 expected=50000
+final raw=50000 compact=50000
+== restarting the collector
+ Container logcompact-lab-collector-1 Restarting 
+ Container logcompact-lab-collector-1 Started 
+ Container logcompact-lab-loggen-run-1aeaabbe8076 Creating 
+ Container logcompact-lab-loggen-run-1aeaabbe8076 Created 
+app: wrote events 10000..19999
+syslog: wrote events 10000..19999
+wineventlog: wrote events 10000..19999
+json: wrote events 10000..19999
+highcard: wrote events 10000..19999
+raw=92599 compact=92599 expected=100000
+raw=100000 compact=100000 expected=100000
+final raw=100000 compact=100000
+== dictionary -> KV Store (scheduled search, run now)
+LogCompact - Sync dictionary to KV Store: done, 22 results, failed=False
+logcompact:lab:app: raw=20000 compact=20000 sha256_mismatches=0 status={'decoded': 19961, 'not_encoded': 39} -> OK
+logcompact:lab:highcard: raw=20000 compact=20000 sha256_mismatches=0 status={'not_encoded': 20000} -> OK
+logcompact:lab:json: raw=20000 compact=20000 sha256_mismatches=0 status={'decoded': 19968, 'not_encoded': 32} -> OK
+logcompact:lab:syslog: raw=20000 compact=20000 sha256_mismatches=0 status={'decoded': 19953, 'not_encoded': 47} -> OK
+logcompact:lab:wineventlog: raw=20000 compact=20000 sha256_mismatches=0 status={'decoded': 19977, 'not_encoded': 23} -> OK
+COMPARE OK
+== KV Store emptied
+kv cleared, templates now: 0
+== KV Store rebuilt from the index
+LogCompact - Rebuild KV Store from index: done, 22 results, failed=False
+templates in KV Store: 22
+logcompact:lab:app: raw=20000 compact=20000 sha256_mismatches=0 status={'decoded': 19961, 'not_encoded': 39} -> OK
+logcompact:lab:highcard: raw=20000 compact=20000 sha256_mismatches=0 status={'not_encoded': 20000} -> OK
+logcompact:lab:json: raw=20000 compact=20000 sha256_mismatches=0 status={'decoded': 19968, 'not_encoded': 32} -> OK
+logcompact:lab:syslog: raw=20000 compact=20000 sha256_mismatches=0 status={'decoded': 19953, 'not_encoded': 47} -> OK
+logcompact:lab:wineventlog: raw=20000 compact=20000 sha256_mismatches=0 status={'decoded': 19977, 'not_encoded': 23} -> OK
+COMPARE OK
+E2E OK
+exit=0

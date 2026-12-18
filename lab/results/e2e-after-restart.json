@@ -1,0 +1,54 @@
+{
+  "sourcetypes": {
+    "logcompact:lab:app": {
+      "raw_events": 20000,
+      "compact_events": 20000,
+      "hash_mismatches": 0,
+      "status": {
+        "decoded": 19961,
+        "not_encoded": 39
+      },
+      "ok": true
+    },
+    "logcompact:lab:highcard": {
+      "raw_events": 20000,
+      "compact_events": 20000,
+      "hash_mismatches": 0,
+      "status": {
+        "not_encoded": 20000
+      },
+      "ok": true
+    },
+    "logcompact:lab:json": {
+      "raw_events": 20000,
+      "compact_events": 20000,
+      "hash_mismatches": 0,
+      "status": {
+        "decoded": 19968,
+        "not_encoded": 32
+      },
+      "ok": true
+    },
+    "logcompact:lab:syslog": {
+      "raw_events": 20000,
+      "compact_events": 20000,
+      "hash_mismatches": 0,
+      "status": {
+        "decoded": 19953,
+        "not_encoded": 47
+      },
+      "ok": true
+    },
+    "logcompact:lab:wineventlog": {
+      "raw_events": 20000,
+      "compact_events": 20000,
+      "hash_mismatches": 0,
+      "status": {
+        "decoded": 19977,
+        "not_encoded": 23
+      },
+      "ok": true
+    }
+  },
+  "ok": true
+}

@@ -1,0 +1,126 @@
+# Lab collector: the same files are sent to two indexes.
+#   logs/raw      : filelog -> batch -> splunk_hec (index raw)
+#   logs/compact  : filelog -> drain -> logcompact -> routing
+#   logs/events   : routing -> batch -> splunk_hec (index compact)
+#   logs/dictionary: routing -> batch -> splunk_hec (index logcompact_dict)
+extensions:
+  file_storage:
+    directory: /var/lib/otelcol/storage
+
+receivers:
+  filelog/app:
+    include: [/data/app/*.log]
+    start_at: beginning
+    storage: file_storage
+    resource:
+      com.splunk.sourcetype: logcompact:lab:app
+      com.splunk.source: /data/app/app.log
+  filelog/syslog:
+    include: [/data/syslog/*.log]
+    start_at: beginning
+    storage: file_storage
+    resource:
+      com.splunk.sourcetype: logcompact:lab:syslog
+      com.splunk.source: /data/syslog/syslog.log
+  filelog/wineventlog:
+    include: [/data/wineventlog/*.log]
+    start_at: beginning
+    storage: file_storage
+    resource:
+      com.splunk.sourcetype: logcompact:lab:wineventlog
+      com.splunk.source: /data/wineventlog/wineventlog.log
+    multiline:
+      line_start_pattern: '^\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2} [AP]M$'
+    force_flush_period: 2s
+  filelog/json:
+    include: [/data/json/*.log]
+    start_at: beginning
+    storage: file_storage
+    resource:
+      com.splunk.sourcetype: logcompact:lab:json
+      com.splunk.source: /data/json/json.log
+  filelog/highcard:
+    include: [/data/highcard/*.log]
+    start_at: beginning
+    storage: file_storage
+    resource:
+      com.splunk.sourcetype: logcompact:lab:highcard
+      com.splunk.source: /data/highcard/highcard.log
+
+processors:
+  batch:
+  drain:
+  logcompact:
+
+connectors:
+  routing:
+    default_pipelines: [logs/events]
+    table:
+      - condition: log.attributes["logcompact.record_type"] == "dictionary"
+        pipelines: [logs/dictionary]
+
+exporters:
+  splunk_hec/raw:
+    endpoint: https://splunk:8088/services/collector
+    token: ${env:HEC_TOKEN}
+    index: raw
+    source: otel
+    sourcetype: logcompact:lab
+    tls:
+      insecure_skip_verify: true
+    sending_queue:
+      storage: file_storage
+    retry_on_failure:
+      max_elapsed_time: 0
+  splunk_hec/compact:
+    endpoint: https://splunk:8088/services/collector
+    token: ${env:HEC_TOKEN}
+    index: compact
+    source: otel
+    sourcetype: logcompact:lab
+    tls:
+      insecure_skip_verify: true
+    sending_queue:
+      storage: file_storage
+    retry_on_failure:
+      max_elapsed_time: 0
+  splunk_hec/dict:
+    endpoint: https://splunk:8088/services/collector
+    token: ${env:HEC_TOKEN}
+    index: logcompact_dict
+    source: otel
+    sourcetype: logcompact:lab
+    tls:
+      insecure_skip_verify: true
+    sending_queue:
+      storage: file_storage
+    retry_on_failure:
+      max_elapsed_time: 0
+
+service:
+  extensions: [file_storage]
+  telemetry:
+    metrics:
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 0.0.0.0
+                port: 8888
+  pipelines:
+    logs/raw:
+      receivers: [filelog/app, filelog/syslog, filelog/wineventlog, filelog/json, filelog/highcard]
+      processors: [batch]
+      exporters: [splunk_hec/raw]
+    logs/compact:
+      receivers: [filelog/app, filelog/syslog, filelog/wineventlog, filelog/json, filelog/highcard]
+      processors: [drain, logcompact]
+      exporters: [routing]
+    logs/events:
+      receivers: [routing]
+      processors: [batch]
+      exporters: [splunk_hec/compact]
+    logs/dictionary:
+      receivers: [routing]
+      processors: [batch]
+      exporters: [splunk_hec/dict]

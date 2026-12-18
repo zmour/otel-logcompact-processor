@@ -1,0 +1,21 @@
+goos: linux
+goarch: amd64
+pkg: github.com/zmour/otel-logcompact-processor/logcompactprocessor
+cpu: Intel(R) Core(TM) Ultra 5 125H
+BenchmarkConsumeLogs-18    	     216	   5314603 ns/op	    188161 records/s	 3280043 B/op	   87000 allocs/op
+BenchmarkConsumeLogs-18    	     231	   5228207 ns/op	    191270 records/s	 3280054 B/op	   87000 allocs/op
+BenchmarkConsumeLogs-18    	     228	   5399491 ns/op	    185203 records/s	 3280052 B/op	   87000 allocs/op
+BenchmarkConsumeLogs-18    	     211	   5808029 ns/op	    172176 records/s	 3280037 B/op	   87000 allocs/op
+BenchmarkConsumeLogs-18    	     230	   5232109 ns/op	    191128 records/s	 3280058 B/op	   87000 allocs/op
+BenchmarkAlignEncode-18    	  343882	      3430 ns/op	    2304 B/op	      60 allocs/op
+BenchmarkAlignEncode-18    	  368125	      3335 ns/op	    2304 B/op	      60 allocs/op
+BenchmarkAlignEncode-18    	  361040	      3397 ns/op	    2304 B/op	      60 allocs/op
+BenchmarkAlignEncode-18    	  321597	      3593 ns/op	    2304 B/op	      60 allocs/op
+BenchmarkAlignEncode-18    	  310190	      3325 ns/op	    2304 B/op	      60 allocs/op
+BenchmarkDecode-18         	  803067	      1411 ns/op	     976 B/op	      27 allocs/op
+BenchmarkDecode-18         	  855163	      1465 ns/op	     976 B/op	      27 allocs/op
+BenchmarkDecode-18         	  908197	      1374 ns/op	     976 B/op	      27 allocs/op
+BenchmarkDecode-18         	  938449	      1335 ns/op	     976 B/op	      27 allocs/op
+BenchmarkDecode-18         	  838869	      1468 ns/op	     976 B/op	      27 allocs/op
+PASS
+ok  	github.com/zmour/otel-logcompact-processor/logcompactprocessor	21.496s
