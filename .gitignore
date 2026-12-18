@@ -1,0 +1,6 @@
+bin/
+*.test
+/lab/data/
+/lab/.env
+/lab/results/*.tmp
+testdata/fuzz/*/corpus-tmp/
