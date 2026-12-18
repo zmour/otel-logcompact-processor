@@ -80,9 +80,8 @@ as in [`lab/collector/builder-config.yaml`](lab/collector/builder-config.yaml).
 
 ## CI
 
-[`ci/github-actions-ci.yml`](ci/github-actions-ci.yml) runs `make test`, a
-60-second fuzz run, the benchmarks and the OCB build. It is not active yet:
-move it to `.github/workflows/` to enable it.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `make test`, a
+60-second fuzz run, the benchmarks and the OCB build.
 
 ## License
 

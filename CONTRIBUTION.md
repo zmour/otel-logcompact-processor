@@ -9,7 +9,7 @@ comment to be written by the human contributor.
 
 | Requirement (docs/new-components.md) | Status |
 |---|---|
-| Component hosted and used outside contrib first | Done: this repository, Go module `github.com/zmour/otel-logcompact-processor/logcompactprocessor` |
+| Component hosted and used outside contrib first | Partly: hosted in this repository, no known external users yet, Go module `github.com/zmour/otel-logcompact-processor/logcompactprocessor` |
 | Donation issue ("Component donation" template) | To do, by a human |
 | Sponsor: an approver or maintainer from another company | Not found yet |
 | At least 3 code owners, one approver/maintainer, ideally from different companies | Only `zmour` in `metadata.yaml` |
