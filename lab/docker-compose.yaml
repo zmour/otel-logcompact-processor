@@ -19,7 +19,7 @@ services:
       - ./build/apps:/tmp/apps:ro
       - splunk-var:/opt/splunk/var
     healthcheck:
-      test: ["CMD-SHELL", "curl -skf https://localhost:8089/services/server/health/splunkd -u admin:$$SPLUNK_PASSWORD >/dev/null"]
+      test: ["CMD-SHELL", "curl -skf https://localhost:8088/services/collector/health >/dev/null"]
       interval: 15s
       timeout: 10s
       retries: 60
