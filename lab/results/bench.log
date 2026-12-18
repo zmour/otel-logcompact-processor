@@ -1,0 +1,11 @@
+logcompact:lab:app: raw=2937756 compact=1729200 dictionary=1174 gain=41.1%
+logcompact:lab:highcard: raw=1980967 compact=1980967 dictionary=0 gain=0.0%
+logcompact:lab:json: raw=3318978 compact=1674076 dictionary=1012 gain=49.5%
+logcompact:lab:syslog: raw=2291150 compact=1616162 dictionary=1041 gain=29.4%
+logcompact:lab:wineventlog: raw=11387347 compact=8645934 dictionary=1721 gain=24.1%
+total: {'raw_bytes': 21916198, 'compact_bytes': 15646339, 'dictionary_bytes': 4948, 'gain_pct': 28.6}
+otelcol_processor_logcompact_bytes_in 1.0956035e+07
+otelcol_processor_logcompact_bytes_out 7.820268e+06
+otelcol_processor_logcompact_records_encoded 39929
+otelcol_processor_logcompact_records_raw{reason="below_min_occurrences"} 10071
+exit=0

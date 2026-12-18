@@ -1,0 +1,39 @@
+{
+  "logcompact:lab:app": {
+    "raw_bytes": 2937756,
+    "compact_bytes": 1729200,
+    "dictionary_bytes": 1174,
+    "gain_pct": 41.1
+  },
+  "logcompact:lab:highcard": {
+    "raw_bytes": 1980967,
+    "compact_bytes": 1980967,
+    "dictionary_bytes": 0,
+    "gain_pct": 0.0
+  },
+  "logcompact:lab:json": {
+    "raw_bytes": 3318978,
+    "compact_bytes": 1674076,
+    "dictionary_bytes": 1012,
+    "gain_pct": 49.5
+  },
+  "logcompact:lab:syslog": {
+    "raw_bytes": 2291150,
+    "compact_bytes": 1616162,
+    "dictionary_bytes": 1041,
+    "gain_pct": 29.4
+  },
+  "logcompact:lab:wineventlog": {
+    "raw_bytes": 11387347,
+    "compact_bytes": 8645934,
+    "dictionary_bytes": 1721,
+    "gain_pct": 24.1
+  },
+  "_total": {
+    "raw_bytes": 21916198,
+    "compact_bytes": 15646339,
+    "dictionary_bytes": 4948,
+    "gain_pct": 28.6
+  },
+  "_stable": true
+}

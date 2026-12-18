@@ -1,0 +1,4 @@
+otelcol_processor_logcompact_bytes_in 1.0956035e+07
+otelcol_processor_logcompact_bytes_out 7.820268e+06
+otelcol_processor_logcompact_records_encoded 39929
+otelcol_processor_logcompact_records_raw{reason="below_min_occurrences"} 10071
