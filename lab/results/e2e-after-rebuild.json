@@ -44,8 +44,8 @@
       "compact_events": 20000,
       "hash_mismatches": 0,
       "status": {
-        "decoded": 19977,
-        "not_encoded": 23
+        "decoded": 19976,
+        "not_encoded": 24
       },
       "ok": true
     }

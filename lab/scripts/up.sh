@@ -2,7 +2,6 @@
 # Packages the Splunk apps, starts Splunk and waits until it is healthy.
 # APP_DIR: checkout of otel_log_compact_for_splunk (default: next to this repo).
 source "$(dirname "$0")/common.sh"
-APP_DIR="$(cd "${APP_DIR:-$LAB/../../otel_log_compact_for_splunk}" && pwd)"
 mkdir -p build/apps
 docker run --rm -v "$(dpath "$APP_DIR"):/app" -w /app python:3.12.8-slim python -I tools/package.py >/dev/null
 cp "$APP_DIR"/dist/otel_log_compact_for_splunk-*.tgz build/apps/otel_log_compact_for_splunk.tgz

@@ -25,13 +25,13 @@
   },
   "logcompact:lab:wineventlog": {
     "raw_bytes": 11387347,
-    "compact_bytes": 8645934,
+    "compact_bytes": 8646055,
     "dictionary_bytes": 1721,
     "gain_pct": 24.1
   },
   "_total": {
     "raw_bytes": 21916198,
-    "compact_bytes": 15646339,
+    "compact_bytes": 15646460,
     "dictionary_bytes": 4948,
     "gain_pct": 28.6
   },

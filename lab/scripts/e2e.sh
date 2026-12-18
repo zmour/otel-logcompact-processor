@@ -26,4 +26,7 @@ echo "== KV Store rebuilt from the index"
 check dispatch "LogCompact - Rebuild KV Store from index"
 echo "templates in KV Store: $(check kv-count)"
 check compare results/e2e-after-rebuild.json
+echo "== keyword macro and dashboard"
+check macro declined
+check dashboard < "$APP_DIR/default/data/ui/views/logcompact_overview.xml"
 echo "E2E OK"

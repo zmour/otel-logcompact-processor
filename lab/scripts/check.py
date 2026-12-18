@@ -10,6 +10,8 @@
     check.py kv-clear             empty the logcompact_templates collection
     check.py kv-count             number of templates in the collection
     check.py license OUT.json     bytes per index and sourcetype from license_usage.log
+    check.py macro WORD           `logcompact_search(WORD)` finds as many events as a raw search
+    check.py dashboard < VIEW.xml every dashboard query runs without error (idx=compact)
 
 Credentials come from SPLUNK_PASSWORD. Uses only the standard library.
 """
@@ -172,6 +174,31 @@ def license_bytes(out_path, timeout=900):
     return 0 if stable >= 2 else 1
 
 
+def macro(word):
+    raw = search(f"search index=raw {word} | stats count")
+    plain = search(f"search index=compact {word} | stats count")
+    via = search(f"search index=compact `logcompact_search({word})` | logcompact | search {word} | stats count")
+    n_raw, n_plain, n_via = (int(r[0]["count"]) if r else 0 for r in (raw, plain, via))
+    ok = n_raw > 0 and n_via == n_raw
+    print(f"macro {word}: raw={n_raw} compact_plain_search={n_plain} compact_with_macro={n_via} -> {'OK' if ok else 'FAIL'}")
+    return 0 if ok else 1
+
+
+def dashboard(xml):
+    import html
+    import re
+    ok = True
+    for i, q in enumerate(re.findall(r"<query>(.*?)</query>", xml, re.S), 1):
+        q = html.unescape(q).replace("$idx$", "compact").replace("\n", " ")
+        try:
+            rows = search("search " + q)
+            print(f"panel {i}: {len(rows)} rows {rows[:5]}")
+        except RuntimeError as e:
+            ok = False
+            print(f"panel {i}: FAIL {e}")
+    return 0 if ok else 1
+
+
 def main(argv):
     cmd = argv[1]
     try:
@@ -188,6 +215,10 @@ def main(argv):
             return 0
         if cmd == "license":
             return license_bytes(argv[2])
+        if cmd == "macro":
+            return macro(argv[2])
+        if cmd == "dashboard":
+            return dashboard(sys.stdin.read())
     except urllib.error.HTTPError as e:
         print(f"HTTP {e.code}: {e.read()[:500]!r}", file=sys.stderr)
         return 2

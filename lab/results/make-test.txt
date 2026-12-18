@@ -1,0 +1,8 @@
+go version go1.26.12 linux/amd64
+cd logcompactprocessor && go vet ./...
+cd logcompactprocessor && go test -race -count=1 ./...
+ok  	github.com/zmour/otel-logcompact-processor/logcompactprocessor	1.057s
+ok  	github.com/zmour/otel-logcompact-processor/logcompactprocessor/internal/metadata	1.025s
+ok  	github.com/zmour/otel-logcompact-processor/logcompactprocessor/internal/metadatatest	1.027s
+exit=0
+ok  	github.com/zmour/otel-logcompact-processor/logcompactprocessor	0.024s	coverage: 98.7% of statements

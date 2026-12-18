@@ -10,6 +10,7 @@ if [ ! -f .env ]; then
 fi
 set -a; . ./.env; set +a
 COUNT="${COUNT:-20000}"
+APP_DIR="$(cd "${APP_DIR:-$LAB/../../otel_log_compact_for_splunk}" && pwd)"
 PY="$(command -v python3 2>/dev/null || command -v python)"
 # Windows' python3 alias may be the Store stub: prefer a working interpreter.
 "$PY" -c 'import sys' 2>/dev/null || PY="$(command -v python)"
