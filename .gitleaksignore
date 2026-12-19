@@ -1,0 +1,5 @@
+# Reviewed false positive, accepted by the repository owner on 2026-12-19.
+# lab/docker-compose.yaml healthcheck used `curl -u admin:$$SPLUNK_PASSWORD`: a reference
+# to an environment variable, not a secret. The value is generated locally into the
+# git-ignored lab/.env and was never committed. Removed in 389b8bf.
+83b538a1f9ab76e01a79c76c960d92d271cabc58:lab/docker-compose.yaml:curl-auth-user:22
